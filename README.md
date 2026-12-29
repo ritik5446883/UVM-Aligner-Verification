@@ -83,7 +83,7 @@ bash sim/run_regression.sh random
 bash sim/run_regression.sh random_rx_err
 ```
 
-Each invocation creates a unique directory under `sim-output/`, with a per-test log, functional coverage database, coverage text extract, VCD waveform and a `summary.tsv` report. A test is marked PASS only when the simulator finishes successfully and the report shows zero errors and fatals. The script's shell logic was tested with a mock simulator, but the automated wrapper still needs a live Xcelium run; the recorded evidence below came from the manual commands.
+Each invocation creates a unique directory under `sim-output/`, with a per-test log, functional coverage database, coverage text extract, VCD waveform and a `summary.tsv` report. A test is marked PASS only when the simulator finishes successfully and the report shows zero errors and fatals. The script's shell logic was checked with a mock simulator and subsequently validated on the licensed Xcelium 25.09-s009 installation. The automated regression summary reported `PASS` for all three tests on 29 December 2026; the archived detailed logs below came from the earlier manual runs.
 
 ### Manual single-test command
 
@@ -164,7 +164,7 @@ The displayed receive transactions assert the RX error response without producin
 - [x] Collect and record per-test functional coverage
 - [x] Upload the simulation logs, VCD waveforms, coverage logs and SimVision screenshots
 - [x] Add a batch regression script and Tcl run command
-- [ ] Validate the automated regression wrapper on a licensed Xcelium installation
+- [x] Validate the automated regression wrapper on a licensed Xcelium installation (3/3 tests passed)
 - [ ] Analyze reachable bins and coverage closure
 - [ ] Measure merged functional and code coverage with suitable tools
 
