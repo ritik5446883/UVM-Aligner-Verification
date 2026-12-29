@@ -4,6 +4,10 @@ A course-based digital design verification project focused on building a module-
 
 > **Project status:** All three supplied UVM tests completed with zero UVM warnings, errors, and fatals on Cadence Xcelium 25.09-s009 using UVM 1.2. Per-test functional coverage has been collected; cumulative coverage, coverage closure and code coverage remain open. The uploaded simulation logs and waveforms record the lab execution.
 
+## Learning objectives and portfolio scope
+
+This is an educational, course-based verification exercise, not a claim of independently designing the supplied aligner IP or all of the supplied UVM components. The repository documents the lab execution, local simulation setup, automated regression wrapper, waveform inspection and recorded functional coverage. The original course components and DUT are attributed below.
+
 ## Device under test
 
 The aligner converts an unaligned incoming data stream into an aligned outgoing stream for downstream memory writes. The reference design includes receive and transmit controllers, FIFOs, alignment control logic, and an APB register interface.
@@ -51,7 +55,7 @@ This is a conceptual data-flow diagram, rather than an exact depiction of every 
 ```text
 rtl/       RTL design files
 tb/        UVM packages, interfaces, environment, sequences and tests
-docs/      Verification plan and architecture notes
+docs/      Course reference materials and verification notes
 sim/       Simulator configuration and regression scripts
 results/   Recorded verification evidence
   screenshots/ SimVision captures
@@ -156,6 +160,10 @@ The RX and TX ready/valid handshakes, byte offsets, sizes, and output data show 
 
 The displayed receive transactions assert the RX error response without producing valid TX output in the shown interval.
 
+## Verification results and reproducibility notes
+
+The recorded test execution demonstrates a learning foundation in UVM agents, RAL, virtual sequences, reference modeling and analysis ports. The three-test regression is a smoke/functional baseline, not a claim of exhaustive verification. The existing course framework is preserved; coverage closure and code coverage are future learning opportunities.
+
 ## Progress
 
 - [x] Organize the 10 RTL and 36 verification/configuration files
@@ -172,4 +180,4 @@ The displayed receive transactions assert the RX error response without producin
 
 This learning project follows course materials and the Aligner Datasheet v1.0 by Cristian Slav. It also uses the Accellera UVM 1.2 User's Guide and Class Reference Manual as study references.
 
-Original course design and verification material remain attributed to their respective authors. Third-party source code and documents will only be included if redistribution is permitted. Personal contributions, modifications, and test results will be documented separately.
+Original course design and verification material remain attributed to their respective authors. Use the respective terms of the course materials and Accellera publications; public redistribution permission should be verified separately. The portfolio contribution described here is the local execution, organization, regression automation and recorded results, rather than a claim that every supplied source file was authored independently.
