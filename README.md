@@ -2,7 +2,7 @@
 
 A course-based digital design verification project focused on building a module-level SystemVerilog/UVM 1.2 testbench for a configurable data aligner IP.
 
-> **Project status:** All three supplied UVM tests completed with zero UVM warnings, errors, and fatals on Cadence Xcelium 25.09-s009 using UVM 1.2. Per-test functional coverage has been collected; cumulative coverage, coverage closure and code coverage remain open. The results below are based on the run summaries reported from the user's lab execution.
+> **Project status:** All three supplied UVM tests completed with zero UVM warnings, errors, and fatals on Cadence Xcelium 25.09-s009 using UVM 1.2. Per-test functional coverage has been collected; cumulative coverage, coverage closure and code coverage remain open. The uploaded simulation logs and waveforms record the lab execution.
 
 ## Device under test
 
@@ -53,7 +53,11 @@ rtl/       RTL design files
 tb/        UVM packages, interfaces, environment, sequences and tests
 docs/      Verification plan and architecture notes
 sim/       Simulator configuration and regression scripts
-results/   Selected waveform, log and coverage evidence
+results/   Recorded verification evidence
+  screenshots/ SimVision captures
+  waveforms/   VCD waveform databases
+  logs/        UVM simulation logs
+  coverage/    Per-test functional coverage logs
 ```
 
 ## Tools and methodology
@@ -65,9 +69,25 @@ results/   Selected waveform, log and coverage evidence
 - UVM Register Abstraction Layer (RAL)
 - Constrained-random verification, scoreboarding and functional coverage
 
-## Run a test
+## Run the regression
 
-From the repository root, with a licensed Xcelium installation and the Cadence UVM 1.2 library available:
+Prerequisites: a licensed Cadence Xcelium installation, `xrun` in `PATH`, and the `CDNS-1.2` UVM library. Configure the tool and license environment according to your site; no institutional path or licensing information is required by the repository scripts.
+
+```bash
+# Run all the tests
+bash sim/run_regression.sh
+
+# Or run a single test
+bash sim/run_regression.sh reg_access
+bash sim/run_regression.sh random
+bash sim/run_regression.sh random_rx_err
+```
+
+Each invocation creates a unique directory under `sim-output/`, with a per-test log, functional coverage database, coverage text extract, VCD waveform and a `summary.tsv` report. A test is marked PASS only when the simulator finishes successfully and the report shows zero errors and fatals. The script's shell logic was tested with a mock simulator, but the automated wrapper still needs a live Xcelium run; the recorded evidence below came from the manual commands.
+
+### Manual single-test command
+
+From the repository root:
 
 ```bash
 mkdir -p results
@@ -106,9 +126,35 @@ All three tests passed for the recorded runs. The 3/3 pass rate is not a measure
 
 Each value is the reported result of the named covergroup in one test run, not the aggregate coverage of the DUT. Zero scores for non-targeted data-stream or alignment covergroups are expected for the register-only and illegal-RX tests. Reset covergroup coverage was 50% for APB, MD RX, and MD TX in the recorded reports.
 
-The randomized functional test reported 2.38% aligner cross coverage. The reference model contains a TODO for excluding additional impossible cross combinations; determining which bins are truly reachable is part of future coverage closure. Coverage databases were produced, but IMC was not found in the checked installation paths, so merged coverage has not been measured. Code coverage is also not reported.
+The randomized functional test reported 2.38% aligner cross coverage. The `cfs_algn_coverage.sv` coverage component contains a TODO for excluding additional impossible cross combinations; determining which bins are truly reachable is part of future coverage closure. Coverage databases were produced, but IMC was not found in the checked installation paths, so merged coverage has not been measured. Code coverage is also not reported.
 
-Raw simulation logs and selected waveform evidence are to be uploaded separately.
+## Simulation evidence
+
+The recorded logs, coverage reports and VCD files are available in the results folders:
+
+| Test | Simulation log | Functional coverage log | VCD |
+| --- | --- | --- | --- |
+| Register access | [Log](results/logs/reg_access.log) | [Coverage](results/coverage/reg_access_coverage.log) | [Waveform](results/waveforms/reg_access.vcd) |
+| Random functional | [Log](results/logs/random_test.log) | [Coverage](results/coverage/functional_coverage.log) | [Waveform](results/waveforms/random_test.vcd) |
+| Random RX error | [Log](results/logs/random_rx_err.log) | [Coverage](results/coverage/rx_err_coverage.log) | [Waveform](results/waveforms/random_rx_err.vcd) |
+
+### APB register access
+
+![APB register access waveform](results/screenshots/apb_register_access.png)
+
+The waveform shows the setup and access phases, normal register writes, and APB error responses.
+
+### Random data alignment
+
+![Zoomed data alignment waveform](results/screenshots/random_alignment_detail.png)
+
+The RX and TX ready/valid handshakes, byte offsets, sizes, and output data show alignment behavior and backpressure. [View the complete random-test waveform screenshot](results/screenshots/random_test_full_waveform.png).
+
+### Illegal RX transactions
+
+![RX error handling waveform](results/screenshots/rx_error_handling.png)
+
+The displayed receive transactions assert the RX error response without producing valid TX output in the shown interval.
 
 ## Progress
 
@@ -116,7 +162,9 @@ Raw simulation logs and selected waveform evidence are to be uploaded separately
 - [x] Document simulator entry points and test commands
 - [x] Run register access, randomized functional and RX error tests
 - [x] Collect and record per-test functional coverage
-- [ ] Upload selected raw logs and waveform evidence
+- [x] Upload the simulation logs, VCD waveforms, coverage logs and SimVision screenshots
+- [x] Add a batch regression script and Tcl run command
+- [ ] Validate the automated regression wrapper on a licensed Xcelium installation
 - [ ] Analyze reachable bins and coverage closure
 - [ ] Measure merged functional and code coverage with suitable tools
 

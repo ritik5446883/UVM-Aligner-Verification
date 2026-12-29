@@ -24,3 +24,9 @@ Thumbs.db
 # Keep selected, explicitly curated evidence under results/
 !results/**/*.log
 !results/**/*.vcd
+
+# Xcelium-generated local artifacts
+sim-output/
+cov_work/
+waves.shm/
+*.history
