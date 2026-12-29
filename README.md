@@ -2,7 +2,7 @@
 
 A course-based digital design verification project focused on building a module-level SystemVerilog/UVM 1.2 testbench for a configurable data aligner IP.
 
-> **Project status:** Repository setup in progress. RTL and testbench sources, simulation results, and measured coverage have not yet been added or validated.
+> **Project status:** All three supplied UVM tests completed with zero UVM warnings, errors, and fatals on Cadence Xcelium 25.09-s009 using UVM 1.2. Per-test functional coverage has been collected; cumulative coverage, coverage closure and code coverage remain open. The results below are based on the run summaries reported from the user's lab execution.
 
 ## Device under test
 
@@ -24,7 +24,7 @@ The design exposes an AMBA 3 APB register interface and receive/transmit data in
 - Automatic comparison of expected and actual DUT outputs
 - Functional coverage and reproducible regression testing
 
-## Planned UVM environment
+## High-level UVM environment
 
 ```mermaid
 flowchart LR
@@ -44,9 +44,9 @@ flowchart LR
     X --> C
 ```
 
-This is a high-level planned architecture; exact connections will be checked against the source code.
+This is a conceptual data-flow diagram, rather than an exact depiction of every UVM TLM connection.
 
-## Repository layout (planned)
+## Repository layout
 
 ```text
 rtl/       RTL design files
@@ -60,18 +60,65 @@ results/   Selected waveform, log and coverage evidence
 
 - Verilog and SystemVerilog
 - Universal Verification Methodology (UVM 1.2)
-- EDA Playground
+- Cadence Xcelium 25.09-s009 (64-bit) for the recorded simulations
+- EDA Playground (course development platform)
 - UVM Register Abstraction Layer (RAL)
 - Constrained-random verification, scoreboarding and functional coverage
 
+## Run a test
+
+From the repository root, with a licensed Xcelium installation and the Cadence UVM 1.2 library available:
+
+```bash
+mkdir -p results
+xrun -64bit -sv -uvm -uvmhome CDNS-1.2 \
+     -timescale 1ns/1ps \
+     +incdir+rtl +incdir+tb \
+     rtl/design.sv tb/testbench.sv \
+     -top testbench -access +rwc \
+     +UVM_TESTNAME=cfs_algn_test_reg_access \
+     -l results/reg_access.log
+```
+
+The RTL and testbench entry points include their dependencies. To select a different test, change the value of `+UVM_TESTNAME`. The testbench produces `dump.vcd`; save it under a unique filename before the next run to avoid overwriting a waveform.
+
+To collect functional coverage with a per-test database, add `-coverage u`, a unique `-covtest` name, and `'+uvm_set_verbosity=*,COVERAGE,UVM_DEBUG,report'` to the command. Select a unique output log for each run.
+
+## Regression results
+
+Recorded on 29 December 2026 with Cadence Xcelium 25.09-s009 and UVM 1.2.
+
+| UVM test | Simulation time (ns) | Warnings | Errors | Fatals | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `cfs_algn_test_reg_access` | 19,295 | 0 | 0 | 0 | PASS |
+| `cfs_algn_test_random` | 15,315 | 0 | 0 | 0 | PASS |
+| `cfs_algn_test_random_rx_err` | 39,745 | 0 | 0 | 0 | PASS |
+
+All three tests passed for the recorded runs. The 3/3 pass rate is not a measure of functional coverage.
+
+### Functional coverage (individual tests)
+
+| Test | APB `cover_item` | MD RX `cover_item` | MD TX `cover_item` | Aligner `cover_split` |
+| --- | ---: | ---: | ---: | ---: |
+| Register access | 85.00% | 0.00% | 0.00% | 0.00% |
+| Random functional | 54.64% | 84.85% | 62.42% | 53.17% |
+| Random RX error | 54.64% | 56.52% | 0.00% | 0.00% |
+
+Each value is the reported result of the named covergroup in one test run, not the aggregate coverage of the DUT. Zero scores for non-targeted data-stream or alignment covergroups are expected for the register-only and illegal-RX tests. Reset covergroup coverage was 50% for APB, MD RX, and MD TX in the recorded reports.
+
+The randomized functional test reported 2.38% aligner cross coverage. The reference model contains a TODO for excluding additional impossible cross combinations; determining which bins are truly reachable is part of future coverage closure. Coverage databases were produced, but IMC was not found in the checked installation paths, so merged coverage has not been measured. Code coverage is also not reported.
+
+Raw simulation logs and selected waveform evidence are to be uploaded separately.
+
 ## Progress
 
-- [x] Create repository and define verification scope
-- [ ] Review and organize source files
-- [ ] Document compile order and simulator setup
-- [ ] Run and debug register-access tests
-- [ ] Run randomized data and error tests
-- [ ] Measure functional coverage and record regression results
+- [x] Organize the 10 RTL and 36 verification/configuration files
+- [x] Document simulator entry points and test commands
+- [x] Run register access, randomized functional and RX error tests
+- [x] Collect and record per-test functional coverage
+- [ ] Upload selected raw logs and waveform evidence
+- [ ] Analyze reachable bins and coverage closure
+- [ ] Measure merged functional and code coverage with suitable tools
 
 ## References and attribution
 
