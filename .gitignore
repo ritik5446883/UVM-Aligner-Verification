@@ -1,0 +1,26 @@
+# Simulator work libraries and temporary directories
+work/
+simv
+simv.daidir/
+csrc/
+xcelium.d/
+INCA_libs/
+questa_lib/
+transcript
+*.vstf
+*.wlf
+*.fsdb
+*.vcd
+*.vpd
+*.ucdb
+*.log
+
+# Editor and operating system artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep selected, explicitly curated evidence under results/
+!results/**/*.log
+!results/**/*.vcd
