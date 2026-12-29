@@ -1,0 +1,582 @@
+xrun(64): 25.09-s009: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s009: Started on Dec 29, 2026 at 12:31:22 IST
+xrun
+	-64bit
+	-sv
+	-uvm
+	-uvmhome CDNS-1.2
+	-timescale 1ns/1ps
+	+incdir+rtl
+	+incdir+tb
+	rtl/design.sv
+	tb/testbench.sv
+	-top testbench
+	-access +rwc
+	+UVM_TESTNAME=cfs_algn_test_reg_access
+	-l results/reg_access.log
+Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /App/Cadence/XCELIUM2509/tools/methodology/UVM/CDNS-1.2
+file: rtl/design.sv
+	module worklib.cfs_synch:v
+		errors: 0, warnings: 0
+	module worklib.cfs_synch_fifo:v
+		errors: 0, warnings: 0
+	module worklib.cfs_rx_ctrl:v
+		errors: 0, warnings: 0
+	module worklib.cfs_ctrl:v
+		errors: 0, warnings: 0
+	module worklib.cfs_tx_ctrl:v
+		errors: 0, warnings: 0
+	module worklib.cfs_edge_detect:v
+		errors: 0, warnings: 0
+	module worklib.cfs_regs:v
+		errors: 0, warnings: 0
+	module worklib.cfs_aligner_core:v
+		errors: 0, warnings: 0
+	module worklib.cfs_aligner:v
+		errors: 0, warnings: 0
+file: tb/testbench.sv
+	package worklib.uvm_ext_pkg:sv
+		errors: 0, warnings: 0
+	interface worklib.cfs_apb_if:sv
+		errors: 0, warnings: 0
+	package worklib.cfs_apb_pkg:sv
+		errors: 0, warnings: 0
+	interface worklib.cfs_md_if:sv
+		errors: 0, warnings: 0
+  package cfs_md_pkg;
+                   |
+xmvlog: *W,TSNSPK (tb/cfs_md_pkg.sv,14|19): `timescale is not specified for the package.  The default timescale of 1ns/1ns will be assumed for this package.
+	package worklib.cfs_md_pkg:sv
+		errors: 0, warnings: 1
+	package worklib.cfs_algn_reg_pkg:sv
+		errors: 0, warnings: 0
+	interface worklib.cfs_algn_if:sv
+		errors: 0, warnings: 0
+	package worklib.cfs_algn_pkg:sv
+		errors: 0, warnings: 0
+  package cfs_algn_test_pkg;
+                          |
+xmvlog: *W,TSNSPK (tb/cfs_algn_test_pkg.sv,11|26): `timescale is not specified for the package.  The default timescale of 1ns/1ns will be assumed for this package.
+	package worklib.cfs_algn_test_pkg:sv
+		errors: 0, warnings: 1
+	module worklib.testbench:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		worklib.uvm_pkg:sv (package)
+		worklib.cdns_uvmapi:svp (package)
+		worklib.cdns_assert2uvm_pkg:sv (package)
+		worklib.cdns_uvm_pkg:sv (package)
+		worklib.uvm_ext_pkg:sv (package)
+		worklib.cfs_algn_reg_pkg:sv (package)
+		worklib.cfs_md_pkg:sv (package)
+		worklib.cfs_apb_pkg:sv (package)
+		worklib.cfs_algn_pkg:sv (package)
+		worklib.cfs_algn_test_pkg:sv (package)
+		worklib.testbench:sv (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.cfs_edge_detect:v <0x59b1baa3>
+			streams:   3, words:   674
+		worklib.cfs_edge_detect:v <0x74709224>
+			streams:   3, words:   687
+		worklib.cfs_regs:v <0x2c57e109>
+			streams:  31, words: 19843
+		worklib.cfs_ctrl:v <0x52bd937d>
+			streams:  14, words: 24269
+		worklib.cfs_tx_ctrl:v <0x7a4da175>
+			streams:   1, words:   450
+		worklib.cfs_synch:v <0x1d28d7ef>
+			streams:   2, words:   354
+		worklib.cfs_rx_ctrl:v <0x42a361a9>
+			streams:   9, words:  3507
+		worklib.cfs_aligner_core:v <0x2b209574>
+			streams:  10, words:  7999
+		worklib.cfs_aligner:v <0x7c8adcaf>
+			streams:   9, words:  3721
+		worklib.testbench:sv <0x0c8f2b2a>
+			streams: 2491, words: 2908666
+		worklib.uvm_pkg:sv <0x5476faeb>
+			streams:  19, words: 11982
+		worklib.uvm_pkg:sv <0x49030466>
+			streams:  18, words: 11680
+		worklib.cfs_algn_reg_pkg:sv <0x2ac725a2>
+			streams: 116, words: 137032
+		worklib.cfs_md_pkg:sv <0x1a5bde74>
+			streams: 1024, words: 1081815
+		worklib.uvm_pkg:sv <0x54eb2c77>
+			streams:  22, words: 18904
+		worklib.uvm_pkg:sv <0x3e745fb1>
+			streams:  22, words: 18904
+		worklib.uvm_ext_pkg:sv <0x0b7bd5b3>
+			streams:   9, words:  3323
+		worklib.cdns_uvm_pkg:sv <0x12439e8b>
+			streams: 237, words: 376773
+		worklib.cdns_uvmapi:svp <0x5d9322e4>
+			streams:  27, words: 30102
+		worklib.cdns_assert2uvm_pkg:sv <0x20e4c8b7>
+			streams:   3, words:  1700
+		worklib.uvm_pkg:sv <0x68b6c705>
+			streams: 5298, words: 8258253
+		worklib.cfs_apb_if:sv <0x73f76924>
+			streams:  76, words: 72863
+		worklib.cfs_md_if:sv <0x4376e0a5>
+			streams:  66, words: 58224
+		worklib.cfs_synch_fifo:v <0x7bc4859f>
+			streams:  17, words:  8194
+		worklib.cfs_synch_fifo:v <0x15b46bc8>
+			streams:  17, words:  8074
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                        Instances  Unique
+		Modules:                       15      10
+		Interfaces:                     4       3
+		Verilog packages:              10      10
+		Registers:                 23,711  13,470
+		Scalar wires:                  77       -
+		Expanded wires:                37       3
+		Vectored wires:                45       -
+		Named events:                  45      40
+		Always blocks:                317     214
+		Initial blocks:               639     268
+		Parallel blocks:               65      60
+		Cont. assignments:             27      31
+		Pseudo assignments:            42       -
+		Assertions:                    51      36
+		Covergroup Instances:           0       6
+		SV Class declarations:        311     426
+		SV Class specializations:     701     701
+		Process Clocks:                58       6
+		Simulation timescale:         1ps
+	Writing initial simulation snapshot: worklib.testbench:sv
+Loading snapshot worklib.testbench:sv .................... Done
+SVSEED default: 1
+xcelium> source /App/Cadence/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> source /App/Cadence/XCELIUM2509/tools/methodology/UVM/CDNS-1.2/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> run
+UVM_INFO /App/Cadence/XCELIUM2509/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_root.svh(412) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+CDNS-UVM-1.2 (25.09-s009)
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+xmsim: *W,PRPASZ: Packed array at "worklib.uvm_pkg::uvm_string_to_bits.uvm_string_to_bits" of 115200 bits exceeds limit of 4096 - not probed
+ Use 'probe -create -packed 115200 worklib.uvm_pkg::uvm_string_to_bits.uvm_string_to_bits' or 'setenv SHM_PACKED_LIMIT 115200' to adjust limit.
+xmsim: *W,PRPASZ: Packed array at "worklib.uvm_pkg::uvm_bits_to_string.str" of 115200 bits exceeds limit of 4096 - not probed
+ Use 'probe -create -packed 115200 worklib.uvm_pkg::uvm_bits_to_string.str' or 'setenv SHM_PACKED_LIMIT 115200' to adjust limit.
+xmsim: *W,PRPASZ: Packed array at "worklib.cdns_uvm_pkg::_temp" of 115200 bits exceeds limit of 4096 - not probed
+ Use 'probe -create -packed 115200 worklib.cdns_uvm_pkg::_temp' or 'setenv SHM_PACKED_LIMIT 115200' to adjust limit.
+xmsim: *W,PRPASZ: Packed array at "worklib.cdns_uvm_pkg::_temp2" of 115200 bits exceeds limit of 4096 - not probed
+ Use 'probe -create -packed 115200 worklib.cdns_uvm_pkg::_temp2' or 'setenv SHM_PACKED_LIMIT 115200' to adjust limit.
+UVM_INFO @ 0: reporter [RNTST] Running test cfs_algn_test_reg_access...
+SDI/Verilog Transaction Recording Facility Version 25.09-s009
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 100000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: 0, data: 10101, pre_drive_delay: 2, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 145000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 0, data: 10101, response: CFS_APB_OKAY, length: 3, prev_item_delay: 9
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 165000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 5de, data: d5794e3c, pre_drive_delay: 4, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 235000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 5de, data: d5794e3c, response: CFS_APB_ERR, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 265000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 21b7, pre_drive_delay: 1, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 305000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 21b7, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 505000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: d565, data: f7ee7897, pre_drive_delay: 5, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 585000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: d565, data: f7ee7897, response: CFS_APB_ERR, length: 3, prev_item_delay: 25
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 615000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: 0, pre_drive_delay: 5, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 695000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 0, data: 101, response: CFS_APB_OKAY, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 715000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 3f4, pre_drive_delay: 2, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 765000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 3f4, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 785000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 3, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 845000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 885000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: 13, pre_drive_delay: 1, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 925000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: 13, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 965000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 722f, data: 66c0f91b, pre_drive_delay: 5, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 1045000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 722f, data: 66c0f91b, response: CFS_APB_ERR, length: 3, prev_item_delay: 9
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 1085000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: 7, pre_drive_delay: 1, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 1125000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: 7, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 1185000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 5c3b, data: bf62a7f0, pre_drive_delay: 4, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 1255000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 5c3b, data: bf62a7f0, response: CFS_APB_ERR, length: 3, prev_item_delay: 10
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 1315000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: 0, data: 4, pre_drive_delay: 2, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 1365000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 0, data: 4, response: CFS_APB_OKAY, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 1405000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: dd1b, pre_drive_delay: 0, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 1435000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: dd1b, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 1485000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: f, pre_drive_delay: 0, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 1515000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: f, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 1535000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: f4e2, pre_drive_delay: 0, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 1565000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4e2, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 1615000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: 0, data: 10202, pre_drive_delay: 2, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 1665000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 0, data: 10202, response: CFS_APB_OKAY, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 1665000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 305f, pre_drive_delay: 4, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 1735000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 305f, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 1775000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 4, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 1845000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 1895000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 21b4, pre_drive_delay: 2, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 1945000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 21b4, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 1995000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: 1b, pre_drive_delay: 5, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 2075000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: 1b, response: CFS_APB_OKAY, length: 3, prev_item_delay: 10
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 2115000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 8adc, data: 68300ad6, pre_drive_delay: 3, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 2175000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 8adc, data: 68300ad6, response: CFS_APB_ERR, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 2175000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: c, pre_drive_delay: 0, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 2205000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: c, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 2235000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 70d5, data: 210801dc, pre_drive_delay: 3, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 2295000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 70d5, data: 210801dc, response: CFS_APB_ERR, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 2325000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: 14, pre_drive_delay: 2, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 2375000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: 14, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 2435000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: b38c, pre_drive_delay: 1, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 2475000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: b38c, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 2505000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 4, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 2575000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: 14, response: CFS_APB_OKAY, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 2615000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 5511, data: e49bca5e, pre_drive_delay: 1, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 2655000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 5511, data: e49bca5e, response: CFS_APB_ERR, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 2725000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 4, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 2795000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: 14, response: CFS_APB_OKAY, length: 3, prev_item_delay: 11
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 2855000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: 0, data: 10202, pre_drive_delay: 2, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 2905000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 0, data: 10202, response: CFS_APB_OKAY, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 2955000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: aa6e, data: ce852412, pre_drive_delay: 1, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 2995000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: aa6e, data: ce852412, response: CFS_APB_ERR, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 3025000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: 1c, pre_drive_delay: 1, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 3065000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: 1c, response: CFS_APB_OKAY, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 3075000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 78ae, data: d1cdf418, pre_drive_delay: 1, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 3115000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 78ae, data: d1cdf418, response: CFS_APB_ERR, length: 3, prev_item_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 3175000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: a, pre_drive_delay: 2, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 3225000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: a, response: CFS_APB_OKAY, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 3225000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: c3af, data: e0efba4c, pre_drive_delay: 1, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 3265000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: c3af, data: e0efba4c, response: CFS_APB_ERR, length: 3, prev_item_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 3355000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 6b7d, pre_drive_delay: 2, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 3405000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 6b7d, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 11
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 3425000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: 9, pre_drive_delay: 4, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 3495000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: 9, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 3585000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: 0, pre_drive_delay: 2, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 3635000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 0, data: 202, response: CFS_APB_OKAY, length: 3, prev_item_delay: 11
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 3675000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 8f0d, pre_drive_delay: 2, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 3725000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 8f0d, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 3825000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f4, pre_drive_delay: 1, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 3865000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 11
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 3915000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 2b7f, pre_drive_delay: 3, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 3975000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 2b7f, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 4035000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 43b2, pre_drive_delay: 4, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 4105000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 43b2, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 10
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 4155000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: 1b, pre_drive_delay: 1, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 4195000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: 1b, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 4225000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: d4b8, pre_drive_delay: 1, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 4265000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: d4b8, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 4295000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f4, pre_drive_delay: 4, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 4365000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 4405000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: ff91, data: d2ec84a6, pre_drive_delay: 0, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 4435000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: ff91, data: d2ec84a6, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 4565000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 6a36, pre_drive_delay: 1, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 4605000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 6a36, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 14
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 4655000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 3, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 4715000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: 1b, response: CFS_APB_OKAY, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 4755000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 6ab0, data: 14dff65e, pre_drive_delay: 4, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 4825000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 6ab0, data: 14dff65e, response: CFS_APB_ERR, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 4935000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: e7eb, data: c6a8e1e9, pre_drive_delay: 0, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 4965000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: e7eb, data: c6a8e1e9, response: CFS_APB_ERR, length: 3, prev_item_delay: 11
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 4995000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: fc0b, pre_drive_delay: 2, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 5045000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: fc0b, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 5045000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: d, pre_drive_delay: 5, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 5125000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: d, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 5165000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 6cfa, data: 595f9e83, pre_drive_delay: 4, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 5235000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 6cfa, data: 595f9e83, response: CFS_APB_ERR, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 5275000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: 0, data: 10202, pre_drive_delay: 4, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 5345000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 0, data: 10202, response: CFS_APB_OKAY, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 5355000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 3ba6, data: 4bacea0b, pre_drive_delay: 2, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 5405000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 3ba6, data: 4bacea0b, response: CFS_APB_ERR, length: 3, prev_item_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 5475000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: 19, pre_drive_delay: 5, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 5555000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: 19, response: CFS_APB_OKAY, length: 3, prev_item_delay: 12
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 5565000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: a229, pre_drive_delay: 0, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 5595000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: a229, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 5615000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 837b, data: 4ff9694e, pre_drive_delay: 2, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 5665000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 837b, data: 4ff9694e, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 5675000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 5, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 5755000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: 19, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 5765000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: c38c, pre_drive_delay: 5, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 5845000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: c38c, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 5915000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 4, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 5985000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: 19, response: CFS_APB_OKAY, length: 3, prev_item_delay: 11
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 6015000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 9982, data: a0a33ebc, pre_drive_delay: 3, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 6075000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 9982, data: a0a33ebc, response: CFS_APB_ERR, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 6085000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: 10, pre_drive_delay: 2, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 6135000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: 10, response: CFS_APB_OKAY, length: 3, prev_item_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 6165000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: cd37, pre_drive_delay: 0, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 6195000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: cd37, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 6245000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: 0, pre_drive_delay: 2, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 6295000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 0, data: 202, response: CFS_APB_OKAY, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 6395000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 97d1, data: 3bbded2a, pre_drive_delay: 5, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 6475000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 97d1, data: 3bbded2a, response: CFS_APB_ERR, length: 3, prev_item_delay: 15
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 6545000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 2, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 6595000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: 19, response: CFS_APB_OKAY, length: 3, prev_item_delay: 9
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 6645000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: de2b, data: 9a1a7710, pre_drive_delay: 3, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 6705000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: de2b, data: 9a1a7710, response: CFS_APB_ERR, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 6815000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 8254, pre_drive_delay: 1, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 6855000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 8254, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 12
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 6895000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: b, pre_drive_delay: 4, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 6965000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: b, response: CFS_APB_OKAY, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 7025000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: bd52, data: 9757ead8, pre_drive_delay: 0, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 7055000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: bd52, data: 9757ead8, response: CFS_APB_ERR, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 7125000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: 1a, pre_drive_delay: 1, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 7165000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: 1a, response: CFS_APB_OKAY, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 7205000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 551f, data: 3638d4bb, pre_drive_delay: 4, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 7275000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 551f, data: 3638d4bb, response: CFS_APB_ERR, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 7325000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: 1d, pre_drive_delay: 4, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 7395000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: 1d, response: CFS_APB_OKAY, length: 3, prev_item_delay: 9
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 7495000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 4ba9, pre_drive_delay: 4, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 7565000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 4ba9, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 14
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 7615000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: a, pre_drive_delay: 0, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 7645000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: a, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 7755000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f4, pre_drive_delay: 5, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 7835000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 16
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 7855000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: f70b, pre_drive_delay: 2, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 7905000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f70b, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 7915000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 5, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 7995000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: 1d, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 8035000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: e13a, data: 8471550d, pre_drive_delay: 1, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 8075000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: e13a, data: 8471550d, response: CFS_APB_ERR, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 8145000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: c, pre_drive_delay: 0, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 8175000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: c, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 8285000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 8050, data: 5e501aa0, pre_drive_delay: 1, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 8325000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 8050, data: 5e501aa0, response: CFS_APB_ERR, length: 3, prev_item_delay: 12
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 8375000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: 0, data: 10101, pre_drive_delay: 5, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 8455000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 0, data: 10101, response: CFS_APB_OKAY, length: 3, prev_item_delay: 10
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 8505000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 7e24, data: 537ad3b0, pre_drive_delay: 2, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 8555000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 7e24, data: 537ad3b0, response: CFS_APB_ERR, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 8605000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: c, pre_drive_delay: 3, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 8665000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: c, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 8665000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: f7b9, data: 547e82ed, pre_drive_delay: 0, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 8695000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f7b9, data: 547e82ed, response: CFS_APB_ERR, length: 3, prev_item_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 8725000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: e931, data: 6ee1a87e, pre_drive_delay: 1, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 8765000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: e931, data: 6ee1a87e, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 8865000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: c, pre_drive_delay: 3, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 8925000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: c, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 13
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 8965000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 5679, data: 951dc43b, pre_drive_delay: 2, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 9015000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 5679, data: 951dc43b, response: CFS_APB_ERR, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 9045000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: c, pre_drive_delay: 3, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 9105000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: c, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 9105000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 5a97, data: c54658fc, pre_drive_delay: 4, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 9175000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 5a97, data: c54658fc, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 9195000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 4, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 9265000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: 1d, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 9325000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: bc73, pre_drive_delay: 4, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 9395000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: bc73, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 10
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 9445000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: 0, data: 301, pre_drive_delay: 1, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 9485000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 0, data: 301, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 9525000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 9b1f, pre_drive_delay: 4, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 9595000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 9b1f, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 9725000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: f09f, data: d8b55462, pre_drive_delay: 1, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 9765000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f09f, data: d8b55462, response: CFS_APB_ERR, length: 3, prev_item_delay: 14
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 9815000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: 18, pre_drive_delay: 2, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 9865000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: 18, response: CFS_APB_OKAY, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 9905000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: c3ef, data: 553b3f4c, pre_drive_delay: 1, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 9945000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: c3ef, data: 553b3f4c, response: CFS_APB_ERR, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 10105000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 2, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 10155000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: 18, response: CFS_APB_OKAY, length: 3, prev_item_delay: 18
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 10165000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: f2fe, data: ed0d1db4, pre_drive_delay: 2, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 10215000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f2fe, data: ed0d1db4, response: CFS_APB_ERR, length: 3, prev_item_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 10335000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: b9f2, pre_drive_delay: 5, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 10415000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: b9f2, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 17
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 10425000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: 0, pre_drive_delay: 3, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 10485000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 0, data: 301, response: CFS_APB_OKAY, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 10575000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: c, pre_drive_delay: 2, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 10625000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: c, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 11
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 10675000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: dea4, data: 4bd5c006, pre_drive_delay: 2, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 10725000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: dea4, data: 4bd5c006, response: CFS_APB_ERR, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 10845000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: b83d, pre_drive_delay: 3, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 10905000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: b83d, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 15
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 10925000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: 0, pre_drive_delay: 2, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 10975000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 0, data: 301, response: CFS_APB_OKAY, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 10975000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: d093, data: e59c3e0a, pre_drive_delay: 0, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11005000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: d093, data: e59c3e0a, response: CFS_APB_ERR, length: 3, prev_item_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 11025000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f4, pre_drive_delay: 1, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11065000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 11185000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 64ba, data: d3b7eb9f, pre_drive_delay: 3, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11245000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 64ba, data: d3b7eb9f, response: CFS_APB_ERR, length: 3, prev_item_delay: 15
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 11295000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f4, pre_drive_delay: 4, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11365000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 9
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 11405000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 90b5, data: cbc01237, pre_drive_delay: 0, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11435000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 90b5, data: cbc01237, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 11485000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 3881, pre_drive_delay: 1, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11525000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 3881, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 11525000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 1f0a, data: fe413c8e, pre_drive_delay: 5, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11605000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 1f0a, data: fe413c8e, response: CFS_APB_ERR, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 11625000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: 8, pre_drive_delay: 4, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11695000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: 8, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 11745000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: c, pre_drive_delay: 0, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11775000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: c, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 11795000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: ba6a, pre_drive_delay: 3, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11855000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: ba6a, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 11865000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f4, pre_drive_delay: 4, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11935000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 11955000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: 2, pre_drive_delay: 1, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 11995000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: 2, response: CFS_APB_OKAY, length: 3, prev_item_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 12035000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: b498, data: 6bc04296, pre_drive_delay: 0, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 12065000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: b498, data: 6bc04296, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 12065000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: 0, data: 10301, pre_drive_delay: 5, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 12145000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 0, data: 10301, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 12175000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 44ab, data: ba12385c, pre_drive_delay: 4, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 12245000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 44ab, data: ba12385c, response: CFS_APB_ERR, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 12275000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 327d, data: 23b0219e, pre_drive_delay: 3, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 12335000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 327d, data: 23b0219e, response: CFS_APB_ERR, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 12365000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: 0, pre_drive_delay: 2, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 12415000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 0, data: 301, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 12455000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 9c0f, pre_drive_delay: 1, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 12495000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 9c0f, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 12545000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: 0, pre_drive_delay: 4, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 12615000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 0, data: 301, response: CFS_APB_OKAY, length: 3, prev_item_delay: 9
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 12655000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 7d85, pre_drive_delay: 0, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 12685000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 7d85, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 12755000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: dbbb, data: c2aca2c0, pre_drive_delay: 5, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 12835000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: dbbb, data: c2aca2c0, response: CFS_APB_ERR, length: 3, prev_item_delay: 12
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 12855000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: c, pre_drive_delay: 4, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 12925000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: c, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 12945000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: c, pre_drive_delay: 4, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 13015000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: c, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 13015000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 97bf, data: 78a7e22c, pre_drive_delay: 4, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 13085000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 97bf, data: 78a7e22c, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 13115000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: a, pre_drive_delay: 2, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 13165000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: a, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 13305000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 8ab, data: 291c9d4c, pre_drive_delay: 1, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 13345000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 8ab, data: 291c9d4c, response: CFS_APB_ERR, length: 3, prev_item_delay: 15
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 13385000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: 0, pre_drive_delay: 5, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 13465000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 0, data: 301, response: CFS_APB_OKAY, length: 3, prev_item_delay: 9
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 13475000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: f25a, pre_drive_delay: 2, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 13525000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f25a, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 13555000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f4, pre_drive_delay: 3, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 13615000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 13655000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 1ed2, data: d9fd70da, pre_drive_delay: 0, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 13685000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 1ed2, data: d9fd70da, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 13725000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: e110, data: caf68bf7, pre_drive_delay: 1, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 13765000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: e110, data: caf68bf7, response: CFS_APB_ERR, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 13845000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 3b43, pre_drive_delay: 1, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 13885000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 3b43, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 9
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 14005000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: b90e, pre_drive_delay: 0, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 14035000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: b90e, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 12
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 14065000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f4, pre_drive_delay: 2, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 14115000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 14145000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: cdbe, pre_drive_delay: 2, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 14195000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: cdbe, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 14245000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: 0, pre_drive_delay: 4, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 14315000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 0, data: 301, response: CFS_APB_OKAY, length: 3, prev_item_delay: 9
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 14335000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 9855, data: 4ae19416, pre_drive_delay: 1, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 14375000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 9855, data: 4ae19416, response: CFS_APB_ERR, length: 3, prev_item_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 14585000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: bfaa, data: 92247e60, pre_drive_delay: 4, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 14655000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: bfaa, data: 92247e60, response: CFS_APB_ERR, length: 3, prev_item_delay: 25
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 14665000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: 0, data: 10202, pre_drive_delay: 4, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 14735000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 0, data: 10202, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 14865000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 44ce, pre_drive_delay: 4, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 14935000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 44ce, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 17
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 14955000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f0, pre_drive_delay: 3, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 15015000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f0, data: a, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 15105000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: c, pre_drive_delay: 4, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 15175000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: c, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 13
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 15175000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 60c8, data: 612eb2f2, pre_drive_delay: 5, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 15255000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 60c8, data: 612eb2f2, response: CFS_APB_ERR, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 15285000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f4, pre_drive_delay: 2, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 15335000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 15345000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: da7f, data: e8f5fd3a, pre_drive_delay: 2, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 15395000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: da7f, data: e8f5fd3a, response: CFS_APB_ERR, length: 3, prev_item_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 15415000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: 0, data: 2, pre_drive_delay: 0, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 15445000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 0, data: 2, response: CFS_APB_OKAY, length: 3, prev_item_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 15535000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: d007, pre_drive_delay: 3, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 15595000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: d007, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 12
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 15645000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: 0, pre_drive_delay: 5, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 15725000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 0, data: 2, response: CFS_APB_OKAY, length: 3, prev_item_delay: 10
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 15775000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 5c75, data: 1a22f726, pre_drive_delay: 3, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 15835000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 5c75, data: 1a22f726, response: CFS_APB_ERR, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 15875000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 46a0, pre_drive_delay: 0, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 15905000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 46a0, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 15935000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f4, pre_drive_delay: 3, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 15995000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 6
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 16025000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: c7a2, data: 95c0ca13, pre_drive_delay: 2, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 16075000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: c7a2, data: 95c0ca13, response: CFS_APB_ERR, length: 3, prev_item_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 16225000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: 4, pre_drive_delay: 4, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 16295000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: 4, response: CFS_APB_OKAY, length: 3, prev_item_delay: 19
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 16335000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: c473, data: 645ee638, pre_drive_delay: 4, post_drive_delay: 0
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 16405000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: c473, data: 645ee638, response: CFS_APB_ERR, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 16465000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 5, data: 5dbbf32a, pre_drive_delay: 1, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 16505000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 5, data: 5dbbf32a, response: CFS_APB_ERR, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 16575000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: f176, data: 51927bcf, pre_drive_delay: 3, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 16635000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f176, data: 51927bcf, response: CFS_APB_ERR, length: 3, prev_item_delay: 10
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 16645000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: f4, pre_drive_delay: 2, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 16695000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f4, data: 0, response: CFS_APB_OKAY, length: 3, prev_item_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 16765000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 3fba, pre_drive_delay: 2, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 16815000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 3fba, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 9
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 16855000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_READ, addr: 0, pre_drive_delay: 3, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 16915000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 0, data: 2, response: CFS_APB_OKAY, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 16945000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: 24d3, pre_drive_delay: 4, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 17015000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: 24d3, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 17145000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: 13, pre_drive_delay: 1, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 17185000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: 13, response: CFS_APB_OKAY, length: 3, prev_item_delay: 14
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 17215000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 4d95, data: b00b52e3, pre_drive_delay: 1, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 17255000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 4d95, data: b00b52e3, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 17365000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: 0, data: 10201, pre_drive_delay: 5, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 17445000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 0, data: 10201, response: CFS_APB_OKAY, length: 3, prev_item_delay: 16
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 17475000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 2752, data: ee52b489, pre_drive_delay: 5, post_drive_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 17555000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 2752, data: ee52b489, response: CFS_APB_ERR, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 17595000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: 11, pre_drive_delay: 4, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 17665000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: 11, response: CFS_APB_OKAY, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 17715000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 44b8, data: 49d286d4, pre_drive_delay: 2, post_drive_delay: 1
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 17765000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 44b8, data: 49d286d4, response: CFS_APB_ERR, length: 3, prev_item_delay: 7
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 17835000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: f7f3, pre_drive_delay: 1, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 17875000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: f7f3, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 8
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 17905000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f4, data: 1b, pre_drive_delay: 1, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 17945000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f4, data: 1b, response: CFS_APB_OKAY, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 18045000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "default_parent_seq.item": dir: CFS_APB_WRITE, addr: f0, data: 5, pre_drive_delay: 2, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 18095000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: f0, data: 5, response: CFS_APB_OKAY, length: 3, prev_item_delay: 12
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 18125000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 4224, data: 1e979677, pre_drive_delay: 1, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 18165000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 4224, data: 1e979677, response: CFS_APB_ERR, length: 3, prev_item_delay: 4
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 18275000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_READ, addr: ceee, pre_drive_delay: 4, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 18345000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_READ, addr: ceee, data: 0, response: CFS_APB_ERR, length: 3, prev_item_delay: 15
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 18485000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: dc2, data: 3fb9fc44, pre_drive_delay: 4, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 18555000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: dc2, data: 3fb9fc44, response: CFS_APB_ERR, length: 3, prev_item_delay: 18
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 18665000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 8f30, data: f1839dbd, pre_drive_delay: 1, post_drive_delay: 3
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 18705000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 8f30, data: f1839dbd, response: CFS_APB_ERR, length: 3, prev_item_delay: 12
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 18885000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: a783, data: ad39b83a, pre_drive_delay: 1, post_drive_delay: 2
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 18925000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: a783, data: ad39b83a, response: CFS_APB_ERR, length: 3, prev_item_delay: 19
+UVM_INFO tb/cfs_apb_pkg.sv(457) @ 18985000: uvm_test_top.env.apb_agent.driver [ITEM_START] Driving "uvm_test_top.env.virtual_sequencer.seq.seq.item": dir: CFS_APB_WRITE, addr: 1ca5, data: 843bc633, pre_drive_delay: 0, post_drive_delay: 5
+UVM_INFO tb/cfs_apb_pkg.sv(252) @ 19015000: uvm_test_top.env.apb_agent.monitor [ITEM_END] Monitored item:: dir: CFS_APB_WRITE, addr: 1ca5, data: 843bc633, response: CFS_APB_ERR, length: 3, prev_item_delay: 6
+UVM_INFO /App/Cadence/XCELIUM2509/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_objection.svh(1271) @ 19295000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /App/Cadence/XCELIUM2509/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_report_catcher.svh(705) @ 19295000: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /App/Cadence/XCELIUM2509/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_report_server.svh(851) @ 19295000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  364
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[ITEM_END]   180
+[ITEM_START]   180
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+
+Simulation complete via $finish(1) at time 19295 NS + 59
+/App/Cadence/XCELIUM2509/tools/methodology/UVM/CDNS-1.2/sv/src/base/uvm_root.svh:543     $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s009: Exiting on Dec 29, 2026 at 12:31:38 IST  (total: 00:00:16)
